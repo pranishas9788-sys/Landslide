@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NER Landslide Risk Map</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdf2f2; /* Very light brick red tint */
+            margin: 0;
+            text-align: center;
+        }
+
+        header {
+            background-color: #6b1414; /* Dark brick red */
+            color: white;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #f5d0d0; /* Light brick red */
+            padding: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #7c1919; /* Dark brick red text */
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #9e2a2b; /* Medium brick red hover */
+        }
+
+        .container {
+            padding: 25px;
+        }
+
+        .container h2 {
+            color: #6b1414; /* Dark brick red */
+        }
+
+        .states {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .state {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 8px #cccccc;
+        }
+
+        .high {
+            color: #d62828;
+            font-weight: bold;
+        }
+
+        .medium {
+            color: #e69500;
+            font-weight: bold;
+        }
+
+        .low {
+            color: #218838;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #6b1414; /* Dark brick red */
+            color: white;
+            padding: 12px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>LANDSAFE AI</h1>
+        <p>Northeast India Landslide Risk Map</p>
+    </header>
+
+    <nav>
+       <a href="home.html">Home</a>
+       <a href="login.html">User Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="map.html">Risk Map</a>
+    <a href="alert notification.html">Alert Message</a>
+    <a href="contact.html">Contact Us</a>
+    </nav>
+
+    <div class="container">
+        <h2>Northeast India – State-wise Risk Overview</h2>
+
+        <p>
+            The following risk levels are sample values for our
+            frontend demonstration. They are not live warnings.
+        </p>
+
+        <div class="states">
+
+            <div class="state">
+                <h3>Arunachal Pradesh</h3>
+                <p class="high">High Risk</p>
+            </div>
+
+            <div class="state">
+                <h3>Assam</h3>
+                <p class="medium">Medium Risk</p>
+            </div>
+
+            <div class="state">
+                <h3>Manipur</h3>
+                <p class="medium">Medium Risk</p>
+            </div>
+
+            <div class="state">
+                <h3>Meghalaya</h3>
+                <p class="high">High Risk</p>
+            </div>
+
+            <div class="state">
+                <h3>Mizoram</h3>
+                <p class="medium">Medium Risk</p>
+            </div>
+
+            <div class="state">
+                <h3>Nagaland</h3>
+                <p class="medium">Medium Risk</p>
+            </div>
+
+            <div class="state">
+                <h3>Sikkim</h3>
+                <p class="high">High Risk</p>
+            </div>
+
+            <div class="state">
+                <h3>Tripura</h3>
+                <p class="low">Low Risk</p>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>LANDSAFE AI | Student Project Prototype</p>
+    </footer>
+
+</body>
+</html>

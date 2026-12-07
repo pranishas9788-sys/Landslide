@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LANDSAFE AI - Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff7f5;
+            color: #333;
+        }
+
+        /* Navigation */
+
+        header {
+            background: linear-gradient(90deg, #641e16, #922b21);
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 8px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #f5b7b1;
+        }
+
+        /* Welcome */
+
+        .welcome {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .welcome h2 {
+            color: #78281f;
+        }
+
+        /* Summary Cards */
+
+        .summary {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 15px;
+        }
+
+        .card {
+            background: white;
+            width: 250px;
+            padding: 22px;
+            text-align: center;
+            border-radius: 10px;
+            border-top: 5px solid #922b21;
+            box-shadow: 0 3px 10px #d5b8b5;
+        }
+
+        .card h3 {
+            color: #78281f;
+        }
+
+        .number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #922b21;
+        }
+
+        /* Location Selection */
+
+        .location {
+            background: white;
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #d5b8b5;
+        }
+
+        .location h2 {
+            color: #78281f;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #78281f;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            margin-top: 10px;
+            border: 1px solid #a94438;
+            border-radius: 6px;
+            font-size: 16px;
+            background: #fffafa;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #922b21;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #641e16;
+        }
+
+        /* Risk Result */
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+
+        .low {
+            background: #f5e6e3;
+            border-left: 6px solid #a93226;
+        }
+
+        .medium {
+            background: #f5cba7;
+            border-left: 6px solid #ba4a00;
+        }
+
+        .high {
+            background: #e6b0aa;
+            border-left: 6px solid #641e16;
+        }
+
+        /* Safety Measures */
+
+        .safety {
+            margin: 30px;
+            padding: 30px;
+            background: #f2d7d5;
+            border-radius: 12px;
+        }
+
+        .safety h2 {
+            text-align: center;
+            color: #78281f;
+        }
+
+        .safety-intro {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .safety-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .safety-card {
+            background: white;
+            flex: 1;
+            min-width: 240px;
+            max-width: 350px;
+            padding: 22px;
+            border-radius: 10px;
+            border-left: 6px solid #922b21;
+            box-shadow: 0 3px 8px #d5b8b5;
+        }
+
+        .safety-card h3 {
+            color: #78281f;
+            text-align: center;
+        }
+
+        .safety-card ul {
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #641e16;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                text-align: center;
+                line-height: 2;
+            }
+
+            .location {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            .safety {
+                margin: 15px;
+                padding: 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<header>
+
+    <h1>LANDSAFE AI</h1>
+
+    <nav>
+        <a href="home.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="map.html">Risk Map</a>
+    <a href="alert notification.html">Alert Message</a>
+    <a href="contact.html">Contact Us</a>
+    </nav>
+
+</header>
+
+
+<!-- WELCOME SECTION -->
+
+<section class="welcome" id="home">
+
+    <h2>Welcome to Your Dashboard!</h2>
+
+    <p>
+        Select a state from Northeast India and choose
+        a location to check the landslide risk level.
+    </p>
+
+</section>
+
+
+<!-- DASHBOARD SUMMARY -->
+
+<section class="summary" id="dashboard">
+
+    <div class="card">
+
+        <h3>Total States</h3>
+
+        <p class="number">8</p>
+
+        <p>Northeast India</p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>Risk Categories</h3>
+
+        <p class="number">3</p>
+
+        <p>Low, Medium, High</p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>Monitoring</h3>
+
+        <p class="number">Active</p>
+
+        <p>State & Town Analysis</p>
+
+    </div>
+
+</section>
+
+
+<!-- RISK ANALYSIS SECTION -->
+
+<section class="location" id="risk">
+
+    <h2>Check Landslide Risk by State & Location</h2>
+
+    <p>
+        Choose your state first, then select your
+        town/location and click Check Risk.
+    </p>
+
+
+    <label>1. Select State</label>
+
+    <select id="state" onchange="showLocations()">
+
+        <option value="">-- Select State --</option>
+
+        <option value="Arunachal Pradesh">
+            Arunachal Pradesh
+        </option>
+
+        <option value="Assam">Assam</option>
+
+        <option value="Manipur">Manipur</option>
+
+        <option value="Meghalaya">Meghalaya</option>
+
+        <option value="Mizoram">Mizoram</option>
+
+        <option value="Nagaland">Nagaland</option>
+
+        <option value="Sikkim">Sikkim</option>
+
+        <option value="Tripura">Tripura</option>
+
+    </select>
+
+
+    <label>2. Select Location / Town</label>
+
+    <select id="location">
+
+        <option value="">-- Select State First --</option>
+
+    </select>
+
+
+    <button onclick="checkRisk()">
+        Check Risk
+    </button>
+
+
+    <div id="result"></div>
+
+</section>
+
+<!-- SAFETY MEASURES SECTION -->
+
+<section class="safety" id="safety">
+
+    <h2>Landslide Safety Measures</h2>
+
+    <p class="safety-intro">
+        Follow these important safety guidelines
+        to protect yourself during landslides.
+    </p>
+
+
+    <div class="safety-container">
+
+
+        <!-- BEFORE LANDSLIDE -->
+
+        <div class="safety-card">
+
+            <h3>Before a Landslide</h3>
+
+            <ul>
+
+                <li>
+                    Watch for new cracks in walls,
+                    floors, or hilly roads.
+                </li>
+
+                <li>
+                    Notice tilting trees, poles,
+                    or sudden muddy water in streams.
+                </li>
+
+                <li>
+                    Keep an emergency bag ready
+                    (torch, medicines, IDs, dry food, radio).
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- DURING LANDSLIDE -->
+
+        <div class="safety-card">
+
+            <h3>During a Landslide</h3>
+
+            <ul>
+
+                <li>
+                    Move away from the slide path
+                    toward higher, stable ground.
+                </li>
+
+                <li>
+                    Listen for rumbling sounds or
+                    cracking trees — do not wait to pack.
+                </li>
+
+                <li>
+                    If trapped indoors, protect your
+                    head and follow emergency instructions.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- AFTER LANDSLIDE -->
+
+        <div class="safety-card">
+
+            <h3>After a Landslide</h3>
+
+            <ul>
+
+                <li>
+                    Remember that secondary landslides
+                    may follow.
+                </li>
+
+                <li>
+                    Watch out for broken power lines,
+                    flooded roads, and damaged bridges.
+                </li>
+
+                <li>
+                    Contact local disaster helpline
+                    (1070 / 1077) for assistance.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <h3>LANDSAFE AI | Landslide Risk Monitoring Project</h3>
+
+    <p>Student Project - 2026</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // Towns for each state
+
+    var locations = {
+
+        "Arunachal Pradesh": [
+            "Itanagar",
+            "Tawang",
+            "Pasighat"
+        ],
+
+        "Assam": [
+            "Guwahati",
+            "Silchar",
+            "Haflong"
+        ],
+
+        "Manipur": [
+            "Imphal",
+            "Ukhrul",
+            "Churachandpur"
+        ],
+
+        "Meghalaya": [
+            "Shillong",
+            "Cherrapunji",
+            "Tura"
+        ],
+
+        "Mizoram": [
+            "Aizawl",
+            "Lunglei",
+            "Champhai"
+        ],
+
+        "Nagaland": [
+            "Kohima",
+            "Dimapur",
+            "Mokokchung"
+        ],
+
+        "Sikkim": [
+            "Gangtok",
+            "Namchi",
+            "Mangan"
+        ],
+
+        "Tripura": [
+            "Agartala",
+            "Udaipur",
+            "Dharmanagar"
+        ]
+
+    };
+
+
+    // Sample risk data
+
+    var riskData = {
+
+        "Itanagar": "High",
+        "Tawang": "High",
+        "Pasighat": "Medium",
+
+        "Guwahati": "Low",
+        "Silchar": "Medium",
+        "Haflong": "High",
+
+        "Imphal": "Medium",
+        "Ukhrul": "High",
+        "Churachandpur": "High",
+
+        "Shillong": "Medium",
+        "Cherrapunji": "High",
+        "Tura": "Medium",
+
+        "Aizawl": "High",
+        "Lunglei": "Medium",
+        "Champhai": "High",
+
+        "Kohima": "High",
+        "Dimapur": "Low",
+        "Mokokchung": "Medium",
+
+        "Gangtok": "Medium",
+        "Namchi": "Medium",
+        "Mangan": "High",
+
+        "Agartala": "Low",
+        "Udaipur": "Low",
+        "Dharmanagar": "Medium"
+
+    };
+
+
+    // Display towns based on selected state
+
+    function showLocations() {
+
+        var state =
+            document.getElementById("state").value;
+
+        var location =
+            document.getElementById("location");
+
+        location.innerHTML =
+            '<option value="">-- Select Location --</option>';
+
+        document.getElementById("result").style.display = "none";
+
+        if (state != "") {
+
+            for (var i = 0; i < locations[state].length; i++) {
+
+                var option = document.createElement("option");
+
+                option.value = locations[state][i];
+
+                option.text = locations[state][i];
+
+                location.appendChild(option);
+
+            }
+
+        }
+
+    }
+
+
+    // Check selected town risk
+
+    function checkRisk() {
+
+        var state =
+            document.getElementById("state").value;
+
+        var selectedLocation =
+            document.getElementById("location").value;
+
+        var result =
+            document.getElementById("result");
+
+
+        if (state == "") {
+
+            alert("Please select a state first.");
+
+            return;
+
+        }
+
+
+        if (selectedLocation == "") {
+
+            alert("Please select a location.");
+
+            return;
+
+        }
+
+
+        var risk = riskData[selectedLocation];
+
+        result.style.display = "block";
+
+        result.className = "";
+
+
+        if (risk == "Low") {
+
+            result.className = "low";
+
+        }
+
+        else if (risk == "Medium") {
+
+            result.className = "medium";
+
+        }
+
+        else {
+
+            result.className = "high";
+
+        }
+
+
+        result.innerHTML =
+
+            "<h2>Risk Analysis Result</h2>" +
+
+            "<p><b>Selected State:</b> " +
+            state + "</p>" +
+
+            "<p><b>Selected Town:</b> " +
+            selectedLocation + "</p>" +
+
+            "<p><b>Risk Level:</b> " +
+            risk + "</p>" +
+
+            "<p><b>Risk Status:</b> " +
+
+            (risk == "High" ? "High Risk" :
+             risk == "Medium" ? "Moderate Risk" :
+             "Low Risk") + "</p>" +
+
+            "<p><b>Safety Advice:</b> " +
+
+            (risk == "High" ?
+            "Stay alert, follow official warnings and avoid unsafe slopes." :
+
+            risk == "Medium" ?
+            "Monitor rainfall and follow local weather updates." :
+
+            "Continue monitoring weather conditions and follow safety guidelines.") +
+
+            "</p>" +
+
+            "<small>Note: Illustrative sample data only. Not a real-time landslide prediction or official warning.</small>";
+
+    }
+
+</script>
+
+</body>
+</html>

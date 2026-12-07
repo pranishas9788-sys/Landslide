@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LANDSAFE AI Navigation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f1f1;
+}
+
+/* Header */
+header {
+    background: #4a1414;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Navigation */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.nav-menu a {
+    color: #f5eaea;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-menu a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Login links in navigation */
+.nav-menu .login-link {
+    background: #762626;
+    border: 1px solid #a15b5b;
+    padding: 9px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.nav-menu .login-link:hover {
+    background: #8a3030;
+}
+
+/* Page banner */
+.hero {
+    background: #d8bcbc;
+    text-align: center;
+    padding: 45px 20px;
+    color: #351414;
+}
+
+.hero h1 {
+    margin-bottom: 10px;
+}
+
+/* Responsive navigation */
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav-menu {
+        justify-content: center;
+        gap: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="home.html" class="logo">LANDSAFE AI</a>
+
+    <nav class="nav-menu">
+        <a href="home.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="map.html">Risk Map</a>
+        <a href="alerts notification.html">Alert Messages</a>
+        <a href="contact.html">Contact Us</a>
+
+        <a href="login.html?type=user" class="login-link">
+            User Login
+        </a>
+
+        <a href="login.html?type=admin" class="login-link">
+            Admin Login
+        </a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>LANDSAFE AI</h1>
+    <p>Predict Risk | Visualize Danger | Support Early Action</p>
+</section>
+<!-- ========================================================= -->
+<!-- LANDSAFE-AI: FRONTEND NOTIFICATION & AREA ALERT SYSTEM    -->
+<!-- ========================================================= -->
+<div id="landsafe-notification-panel" style="max-width: 750px; margin: 30px auto; padding: 24px; border: 2px solid #dc2626; border-radius: 12px; background-color: #fff5f5; font-family: Arial, sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+  
+  <h2 style="color: #991b1b; margin-top: 0; border-bottom: 2px solid #fecaca; padding-bottom: 10px;">
+    🚨 Emergency Messages & Area Notification System
+  </h2>
+  
+  <p style="color: #4b5563; font-size: 14px; line-height: 1.5;">
+    Broadcasts landslide risk alerts to <strong>all mobile phones in the target zone</strong> (both logged-in users and non-logged-in residents on Android or basic keypad phones) via Cell Broadcast & Offline GSM/LoRa Relay.
+  </p>
+
+  <!-- District & Risk Selector -->
+  <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+    <div style="flex: 1; min-width: 200px;">
+      <label for="nerDistrict" style="display: block; font-weight: bold; margin-bottom: 6px; color: #1f2937;">Affected District (NER):</label>
+      <select id="nerDistrict" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #d1d5db; font-size: 14px;">
+        <option value="Gangtok (Sikkim)">Gangtok (Sikkim)</option>
+        <option value="Kohima (Nagaland)">Kohima (Nagaland)</option>
+        <option value="Guwahati (Assam)">Guwahati (Assam)</option>
+        <option value="Aizawl (Mizoram)">Aizawl (Mizoram)</option>
+        <option value="Itanagar (Arunachal Pradesh)">Itanagar (Arunachal Pradesh)</option>
+        <option value="Shillong (Meghalaya)">Shillong (Meghalaya)</option>
+        <option value="Imphal (Manipur)">Imphal (Manipur)</option>
+        <option value="Agartala (Tripura)">Agartala (Tripura)</option>
+      </select>
+    </div>
+
+    <div style="flex: 1; min-width: 200px;">
+      <label for="riskSeverity" style="display: block; font-weight: bold; margin-bottom: 6px; color: #1f2937;">Detected AI Risk Level:</label>
+      <select id="riskSeverity" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #d1d5db; font-size: 14px;">
+        <option value="HIGH">HIGH RISK (88% Probability - Evacuate)</option>
+        <option value="MODERATE">MODERATE RISK (62% Probability - Stay Alert)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Trigger Button -->
+  <button onclick="triggerFrontendAreaAlert()" style="width: 100%; background-color: #dc2626; color: white; font-size: 16px; font-weight: bold; padding: 14px; border: none; border-radius: 8px; cursor: pointer;">
+    📢 SEND AREA-WIDE SMS & CELL BROADCAST ALERT
+  </button>
+
+  <!-- Live Notification Feed / Message Log -->
+  <div id="notificationFeed" style="margin-top: 20px; display: none; background: #111827; color: #f3f4f6; padding: 16px; border-radius: 8px; font-size: 13px;">
+    <div style="color: #34d399; font-weight: bold; margin-bottom: 8px;">✅ DISPATCH LOG (ACTIVE):</div>
+    <ul id="notificationLogList" style="margin: 0; padding-left: 20px; line-height: 1.7;"></ul>
+  </div>
+</div>
+
+<!-- Top Screen Emergency Banner (Hidden until triggered) -->
+<div id="topEmergencyBanner" style="display: none; position: fixed; top: 0; left: 0; width: 100%; background-color: #b91c1c; color: white; text-align: center; padding: 14px 20px; font-family: Arial, sans-serif; font-weight: bold; z-index: 9999; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+  <span id="bannerMessageText"></span>
+  <button onclick="document.getElementById('topEmergencyBanner').style.display='none'" style="margin-left: 20px; background: white; color: #b91c1c; border: none; padding: 4px 10px; border-radius: 4px; font-weight: bold; cursor: pointer;">Dismiss</button>
+</div>
+
+<script>
+  function triggerFrontendAreaAlert() {
+    const district = document.getElementById("nerDistrict").value;
+    const severity = document.getElementById("riskSeverity").value;
+    const timestamp = new Date().toLocaleTimeString();
+
+    const alertMessage = `🚨 LANDSAFE-AI EMERGENCY ALERT [${severity}]: High landslide risk detected in ${district}. Move to safe higher ground immediately!`;
+
+    // 1. Trigger standard browser JavaScript Alert popup
+    alert(
+      alertMessage +
+      "\n\nNotifying:\n" +
+      "• All Logged-In Users in " + district + "\n" +
+      "• All Unregistered Residents (Android & Basic Keypad Phones) via Cell Broadcast & Offline LoRa-GSM Relay"
+    );
+
+    // 2. Show Top Screen Sticky Alert Banner
+    const banner = document.getElementById("topEmergencyBanner");
+    document.getElementById("bannerMessageText").textContent = alertMessage;
+    banner.style.display = "block";
+
+    // 3. Update the On-Page Messages & Notification Log
+    const feed = document.getElementById("notificationFeed");
+    const logList = document.getElementById("notificationLogList");
+    feed.style.display = "block";
+
+    logList.innerHTML = `
+      <li><strong>[${timestamp}] Zone Targeted:</strong> ${district} (${severity} Risk)</li>
+      <li><strong>[Tier 1 - Logged-In Users]:</strong> Flash SMS dispatched to all registered mobile numbers in ${district}.</li>
+      <li><strong>[Tier 2 - Non-Logged-In Public]:</strong> CAP Cell Broadcast pushed to all active cell towers (reaches 2G/feature phones without internet or login).</li>
+      <li><strong>[Tier 3 - Tower/Network Failover]:</strong> Offline LoRa mesh & SIM800L GSM relay activated for zero-signal zones.</li>
+    `;
+  }
+</script>
+
+
+
+<!-- ========================================================= -->
+<!-- LANDSAFE-AI: LANDSLIDE PREPAREDNESS & SAFETY MEASURES     -->
+<!-- ========================================================= -->
+<section id="landsafe-safety-guide" style="max-width: 750px; margin: 30px auto; padding: 24px; border: 2px solid #991b1b; border-radius: 12px; background-color: #fef2f2; font-family: Arial, sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+  <h2 style="color: #7f1d1d; margin-top: 0; border-bottom: 2px solid #fecaca; padding-bottom: 10px;">
+    🛡️ Landslide Preparedness &amp; Escape Safety Guide
+  </h2>
+  <p style="color: #334155; font-size: 14px; line-height: 1.5;">
+    Follow these life-saving steps immediately when heavy rainfall occurs or a <strong>LANDSAFE-AI High Risk Alert</strong> is issued in your area:
+  </p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px;">
+    <!-- Card 1: Before -->
+    <div style="background: white; padding: 16px; border-radius: 8px; border-left: 4px solid #eab308;">
+      <h3 style="color: #854d0e; margin-top: 0; font-size: 16px;">1. Before (Watch Warning Signs)</h3>
+      <ul style="color: #475569; font-size: 13px; padding-left: 18px; line-height: 1.6; margin-bottom: 0;">
+        <li>Watch for new cracks in walls, floors, or hilly roads.</li>
+        <li>Notice tilting trees, poles, or sudden muddy water in streams.</li>
+        <li>Keep an emergency bag ready (torch, medicines, IDs, dry food, radio).</li>
+      </ul>
+    </div>
+
+    <!-- Card 2: During -->
+    <div style="background: white; padding: 16px; border-radius: 8px; border-left: 4px solid #dc2626;">
+      <h3 style="color: #991b1b; margin-top: 0; font-size: 16px;">2. During (Escape Immediately)</h3>
+      <ul style="color: #475569; font-size: 13px; padding-left: 18px; line-height: 1.6; margin-bottom: 0;">
+        <li><strong>Move away from the slide path</strong> toward higher, stable ground.</li>
+        <li>Listen for rumbling sounds or cracking trees—do not wait to pack.</li>
+        <li>If trapped indoors, curl into a tight ball and protect your head.</li>
+      </ul>
+    </div>
+
+    <!-- Card 3: After -->
+    <div style="background: white; padding: 16px; border-radius: 8px; border-left: 4px solid #16a34a;">
+      <h3 style="color: #166534; margin-top: 0; font-size: 16px;">3. After (Stay Safe)</h3>
+      <ul style="color: #475569; font-size: 13px; padding-left: 18px; line-height: 1.6; margin-bottom: 0;">
+        <li>Stay away from the slide area—secondary landslides often follow.</li>
+        <li>Watch out for broken power lines, flooded roads, and damaged bridges.</li>
+        <li>Contact local disaster helpline (<a href="tel:1070" style="color: #166534; font-weight: bold;">1070</a> / <a href="tel:1077" style="color: #166534; font-weight: bold;">1077</a>) for rescue.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</body>
+</html>

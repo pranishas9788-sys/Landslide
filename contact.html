@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Rescue & Contact - Landslide Early Warning System</title>
+
+    <style>
+        
+        :root {
+            --danger-red: #d32f2f;
+            --danger-hover: #b71c1c;
+            --warning-amber: #f57c00;
+            --dark-bg: #121212;
+            --card-bg: #ffffff;
+            --text-dark: #212121;
+            --text-muted: #555555;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f8;
+            color: white;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+.top-header {
+    background: #b52020;
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 3px 10px rgba(207, 193, 193, 0.2);
+}
+
+/* LOGO */
+.brand-logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: white !important;
+    text-decoration: none;
+}
+
+/* NAVIGATION */
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+/* MENU LINKS */
+.nav-links a,
+.nav-links a:link,
+.nav-links a:visited {
+    color: white !important;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* HOVER */
+.nav-links a:hover {
+    color: #ffeb3b !important;
+    transform: translateY(-2px);
+}
+
+/* ACTIVE MENU */
+.nav-links a.active {
+    color: #ffeb3b !important;
+}
+
+/* MOBILE VIEW */
+@media (max-width: 768px) {
+    .top-header {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+}
+        /* Profile Dropdown Menu */
+        .profile-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+
+        .profile-menu-btn {
+            background-color: #631d1d;
+            color: #ffffff;
+            border: 1px solid #8a3636;
+            padding: 7px 14px;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #ffffff;
+            min-width: 175px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+            border: 1px solid #d8bcbc;
+            border-radius: 5px;
+            z-index: 100;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        .dropdown-content a, .dropdown-content button {
+            width: 100%;
+            padding: 11px 15px;
+            text-align: left;
+            background: none;
+            border: none;
+            color: #3b1414;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+        }
+
+        .dropdown-content a:hover, .dropdown-content button:hover {
+            background-color: #f5ebeb;
+        }
+
+        .dropdown-content button.logout-option {
+            color: #6b1414;
+            font-weight: 600;
+            border-top: 1px solid #ead8d8;
+        }
+
+        /* Light Brick Red Sub-Header Banner */
+        .light-brick-banner {
+            background-color: #d8bcbc;
+            text-align: center;
+            padding: 35px 20px;
+            color: #261616;
+            margin-bottom: 25px;
+        }
+
+        .light-brick-banner h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .light-brick-banner p {
+            font-size: 0.98rem;
+            color: #d4b9b9;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Original Contact Form Styles (Unchanged) */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 15px 30px 15px;
+        }
+
+        /* Urgent Header Banner */
+        .emergency-header {
+            background-color: var(--danger-red);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+        }
+
+        .emergency-header h1 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* One-Tap Emergency Call Buttons */
+        .quick-call-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .call-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--danger-red);
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 18px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+            transition: background 0.2s;
+        }
+
+        .call-btn:hover {
+            background-color: var(--danger-hover);
+        }
+
+        .call-btn.secondary {
+            background-color: var(--warning-amber);
+        }
+
+        /* Rescue Request Form Card */
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        /* GPS Location Button */
+        .gps-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .gps-btn {
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .gps-btn:hover {
+            background-color: #1565c0;
+        }
+
+        /* Submit SOS Button */
+        .sos-submit {
+            width: 100%;
+            background-color: var(--danger-red);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .sos-submit:hover {
+            background-color: var(--danger-hover);
+        }
+
+        #status-msg {
+            margin-top: 12px;
+            font-weight: bold;
+            text-align: center;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    
+<!-- Dark Brick Red Header with Menu Icons & Profile -->
+<header class="top-header">
+    <a href="home.html" class="brand-logo">LANDSAFE AI</a>
+    <nav class="nav-links">
+        </nav>
+        <a href="home.html">Home</a>
+        <a href="login.html">User Login</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="map.html">Risk Map</a>
+        <a href="alert notification.html">Alert Message</a>
+        <a href="contact.html">Contact Us</a>
+    </nav>
+        <!-- Profile Menu -->
+        <div class="profile-dropdown">
+            <button class="profile-menu-btn" onclick="toggleProfileMenu()">
+                👤 Profile ▾
+            </button>
+            <div id="profileMenuDropdown" class="dropdown-content">
+                <a href="profile.html">📋 Profile Details</a>
+                <a href="profile.html" id="dropdownLoginBtn">🔑 Login</a>
+                <a href="profile.html" id="dropdownRegisterBtn">📝 Register</a>
+                <button id="dropdownLogoutBtn" class="logout-option hidden" onclick="logoutUser()">🚪 Logout</button>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Light Brick Red Sub-Header Banner -->
+<div class="light-brick-banner">
+    <h2>Contact Us & Emergency Rescue</h2>
+    <p>Predict Risk | Visualize Danger | Support Early Action</p>
+</div>
+
+<!-- Original Contact Us Form (Kept Exactly As Provided) -->
+<div class="container">
+    <!-- Urgent Alert Banner -->
+    <div class="emergency-header">
+        <h1>🚨 Emergency Rescue & Help</h1>
+        <p>If you are in immediate danger from a landslide, call below or send an SOS.</p>
+    </div>
+
+    <!-- One-Tap Direct Calling (Updated with Indian National Emergency Numbers) -->
+    <div class="quick-call-section">
+        <a href="tel:112" class="call-btn">📞 CALL NATIONAL EMERGENCY (112)</a>
+        <a href="tel:1070" class="call-btn secondary">📞 CALL DISASTER HELPLINE (1070 / 1077)</a>
+    </div>
+
+    <!-- Instant Rescue Request Form -->
+    <div class="card">
+        <h2>Send Instant SOS to Rescue Team</h2>
+        <form id="rescueForm" onsubmit="submitSOS(event)">
+            
+            <div class="form-group">
+                <label for="location">Your Current Location / GPS Coordinates *</label>
+                <div class="gps-box">
+                    <input type="text" id="location" name="location" placeholder="Enter village/landmark" required>

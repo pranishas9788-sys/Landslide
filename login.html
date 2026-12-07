@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LANDSAFE AI - Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+}
+
+/* HEADER */
+
+header {
+    background: #a00000;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #ffcccc;
+}
+
+/* LOGIN SECTION */
+
+.login-section {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    color: #a00000;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #666;
+}
+
+/* LOGIN CARDS */
+
+.login-container {
+    width: 100%;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.login-card {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    border-top: 6px solid #a00000;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+    text-align: center;
+}
+
+.login-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.login-card h2 {
+    color: #a00000;
+    margin-bottom: 10px;
+}
+
+.login-card p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.login-card input:focus {
+    border-color: #a00000;
+}
+
+.login-card button {
+    width: 100%;
+    background: #a00000;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.login-card button:hover {
+    background: #750000;
+}
+
+/* FOOTER */
+
+footer {
+    background: #850000;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">LANDSAFE AI</div>
+
+     <nav>
+    <a href="home.html">Home</a>
+    <a href="login.html">User Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="map.html">Risk Map</a>
+    <a href="alert notification.html">Alert Message</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+
+</header>
+
+
+<!-- LOGIN PAGE -->
+
+<section class="login-section">
+
+    <div class="heading">
+        <h1>Welcome to LANDSAFE AI</h1>
+        <p>AI-Based Early Warning and Landslide Risk Monitoring System</p>
+        <p>Secure Login Portal</p>
+    </div>
+
+    <div class="login-container">
+
+        <!-- ADMIN LOGIN -->
+
+        <div class="login-card">
+
+            <div class="login-icon">🛡️</div>
+
+            <h2>Administrator Login</h2>
+
+            <p>Access the administrator control panel</p>
+
+            <input
+            type="text"
+            id="adminUser"
+            placeholder="Admin Username">
+
+            <input
+            type="password"
+            id="adminPass"
+            placeholder="Admin Password">
+
+            <button onclick="adminLogin()">
+                Login as Administrator
+            </button>
+
+        </div>
+
+
+        <!-- USER LOGIN -->
+
+        <div class="login-card">
+
+            <div class="login-icon">👤</div>
+
+            <h2>User Login</h2>
+
+            <p>Access your personal dashboard and warnings</p>
+
+            <input
+            type="text"
+            id="userName"
+            placeholder="User Name">
+
+            <input
+            type="password"
+            id="userPass"
+            placeholder="User Password">
+
+            <button onclick="userLogin()">
+                Login as User
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    <h3>LANDSAFE AI</h3>
+    <p>Predict Risk | Visualize Danger | Support Early Action</p>
+</footer>
+
+
+<script>
+
+// ADMIN LOGIN
+
+function adminLogin() {
+
+    let username = document.getElementById("adminUser").value;
+    let password = document.getElementById("adminPass").value;
+
+    if(username === "" || password === "") {
+        alert("Please enter administrator username and password.");
+        return;
+    }
+
+    sessionStorage.setItem("role", "admin");
+
+    alert("Administrator login successful!");
+
+    window.location.href = "admin-dashboard.html";
+}
+
+
+// USER LOGIN
+
+function userLogin() {
+
+    let username = document.getElementById("userName").value;
+    let password = document.getElementById("userPass").value;
+
+    if(username === "" || password === "") {
+        alert("Please enter user username and password.");
+        return;
+    }
+
+    sessionStorage.setItem("role", "user");
+
+    alert("User login successful!");
+
+    window.location.href = "dashboard.html";
+}
+
+</script>
+
+</body>
+</html>
