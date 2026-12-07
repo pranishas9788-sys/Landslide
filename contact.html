@@ -26,77 +26,52 @@
 
         body {
             background-color: #f4f6f8;
-            color: white;
+            color: var(--text-light);
             line-height: 1.6;
         }
 
-        /* HEADER */
-.top-header {
-    background: #b52020;
-    color: white;
-    padding: 20px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    box-shadow: 0 3px 10px rgba(207, 193, 193, 0.2);
-}
+        /* Top Dark Brick Red Header */
+        .top-header {
+            background-color: #763f3f;
+            color: #ffffff;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
 
-/* LOGO */
-.brand-logo {
-    font-size: 26px;
-    font-weight: bold;
-    color: white !important;
-    text-decoration: none;
-}
+        .brand-logo {
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            text-decoration: none;
+        }
 
-/* NAVIGATION */
-.nav-links {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 25px;
-}
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
 
-/* MENU LINKS */
-.nav-links a,
-.nav-links a:link,
-.nav-links a:visited {
-    color: white !important;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 600;
-    transition: 0.3s;
-}
+        .nav-links a {
+            color: #f3e8e8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
 
-/* HOVER */
-.nav-links a:hover {
-    color: #ffeb3b !important;
-    transform: translateY(-2px);
-}
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffffff;
+            font-weight: 600;
+        }
 
-/* ACTIVE MENU */
-.nav-links a.active {
-    color: #ffeb3b !important;
-}
-
-/* MOBILE VIEW */
-@media (max-width: 768px) {
-    .top-header {
-        flex-direction: column;
-        padding: 18px;
-    }
-
-    .nav-links {
-        gap: 15px;
-    }
-
-    .nav-links a {
-        font-size: 14px;
-    }
-}
         /* Profile Dropdown Menu */
         .profile-dropdown {
             position: relative;
