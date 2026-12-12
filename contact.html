@@ -1,12 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emergency Rescue & Contact - Landslide Early Warning System</title>
+    <title>Emergency Rescue & Contact - LANDSAFE AI</title>
 
     <style>
-        
         :root {
             --danger-red: #d32f2f;
             --danger-hover: #b71c1c;
@@ -26,13 +26,13 @@
 
         body {
             background-color: #f4f6f8;
-            color: var(--text-light);
+            color: var(--text-dark);
             line-height: 1.6;
         }
 
         /* Top Dark Brick Red Header */
         .top-header {
-            background-color: #763f3f;
+            background-color: #872b2b;
             color: #ffffff;
             padding: 18px 40px;
             display: flex;
@@ -50,6 +50,7 @@
             text-decoration: none;
         }
 
+        /* Navigation Links - Pure White */
         .nav-links {
             display: flex;
             align-items: center;
@@ -58,31 +59,32 @@
         }
 
         .nav-links a {
-            color: #f3e8e8;
+            color: #ffffff;
             text-decoration: none;
             font-size: 0.95rem;
-            font-weight: 400;
+            font-weight: 500;
             display: flex;
             align-items: center;
             gap: 5px;
+            transition: 0.3s;
         }
 
-        .nav-links a:hover, .nav-links a.active {
+        .nav-links a:hover,
+        .nav-links a.active {
             color: #ffffff;
-            font-weight: 600;
+            font-weight: 700;
         }
 
-        /* Profile Dropdown Menu */
+        /* Profile Dropdown */
         .profile-dropdown {
             position: relative;
             display: inline-block;
         }
-        
 
         .profile-menu-btn {
-            background-color: #631d1d;
+            background-color: #753939;
             color: #ffffff;
-            border: 1px solid #8a3636;
+            border: 1px solid #5e2929;
             padding: 7px 14px;
             border-radius: 5px;
             font-size: 0.95rem;
@@ -111,7 +113,8 @@
             display: block;
         }
 
-        .dropdown-content a, .dropdown-content button {
+        .dropdown-content a,
+        .dropdown-content button {
             width: 100%;
             padding: 11px 15px;
             text-align: left;
@@ -124,7 +127,8 @@
             text-decoration: none;
         }
 
-        .dropdown-content a:hover, .dropdown-content button:hover {
+        .dropdown-content a:hover,
+        .dropdown-content button:hover {
             background-color: #f5ebeb;
         }
 
@@ -134,7 +138,7 @@
             border-top: 1px solid #ead8d8;
         }
 
-        /* Light Brick Red Sub-Header Banner */
+        /* Light Brick Red Banner */
         .light-brick-banner {
             background-color: #d8bcbc;
             text-align: center;
@@ -151,21 +155,21 @@
 
         .light-brick-banner p {
             font-size: 0.98rem;
-            color: #d4b9b9;
+            color: #553b3b;
         }
 
         .hidden {
             display: none !important;
         }
 
-        /* Original Contact Form Styles (Unchanged) */
+        /* Main Container */
         .container {
             max-width: 600px;
             margin: 0 auto;
             padding: 0 15px 30px 15px;
         }
 
-        /* Urgent Header Banner */
+        /* Emergency Header */
         .emergency-header {
             background-color: var(--danger-red);
             color: white;
@@ -173,7 +177,7 @@
             border-radius: 10px;
             text-align: center;
             margin-bottom: 20px;
-            box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+            box-shadow: 0 4px 10px rgba(255, 8, 8, 0.3);
         }
 
         .emergency-header h1 {
@@ -183,7 +187,7 @@
             letter-spacing: 0.5px;
         }
 
-        /* One-Tap Emergency Call Buttons */
+        /* Emergency Call Buttons */
         .quick-call-section {
             display: grid;
             grid-template-columns: 1fr;
@@ -214,7 +218,7 @@
             background-color: var(--warning-amber);
         }
 
-        /* Rescue Request Form Card */
+        /* Rescue Request Form */
         .card {
             background: var(--card-bg);
             padding: 25px;
@@ -251,10 +255,15 @@
             font-size: 1rem;
         }
 
-        /* GPS Location Button */
+        /* GPS Location */
         .gps-box {
             display: flex;
             gap: 10px;
+        }
+
+        .gps-box input {
+            flex: 1;
+            min-width: 0;
         }
 
         .gps-btn {
@@ -272,7 +281,7 @@
             background-color: #1565c0;
         }
 
-        /* Submit SOS Button */
+        /* SOS Submit Button */
         .sos-submit {
             width: 100%;
             background-color: var(--danger-red);
@@ -297,63 +306,297 @@
             text-align: center;
             color: #2e7d32;
         }
+
+        @media (max-width: 768px) {
+            .top-header {
+                padding: 18px 15px;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .gps-box {
+                flex-direction: column;
+            }
+        }
     </style>
 </head>
+
 <body>
-    
-<!-- Dark Brick Red Header with Menu Icons & Profile -->
-<header class="top-header">
-    <a href="home.html" class="brand-logo">LANDSAFE AI</a>
-    <nav class="nav-links">
+
+    <!-- Header -->
+    <header class="top-header">
+
+        <a href="home.html" class="brand-logo">LANDSAFE AI</a>
+
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="login.html">User Login</a>
+            <a href="profile.html">Profile</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="map.html">Risk Map</a>
+            <a href="alert notification.html">Alert Message</a>
+            <a href="safety measures.html">Safety Measures</a>
+            <a href="contact.html">Contact Us</a>
         </nav>
-        <a href="home.html">Home</a>
-        <a href="login.html">User Login</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="map.html">Risk Map</a>
-        <a href="alert notification.html">Alert Message</a>
-        <a href="contact.html">Contact Us</a>
-    </nav>
+
         <!-- Profile Menu -->
         <div class="profile-dropdown">
-            <button class="profile-menu-btn" onclick="toggleProfileMenu()">
-                👤 Profile ▾
-            </button>
-            <div id="profileMenuDropdown" class="dropdown-content">
-                <a href="profile.html">📋 Profile Details</a>
-                <a href="profile.html" id="dropdownLoginBtn">🔑 Login</a>
-                <a href="profile.html" id="dropdownRegisterBtn">📝 Register</a>
-                <button id="dropdownLogoutBtn" class="logout-option hidden" onclick="logoutUser()">🚪 Logout</button>
+
+            
+
             </div>
         </div>
-    </nav>
-</header>
 
-<!-- Light Brick Red Sub-Header Banner -->
-<div class="light-brick-banner">
-    <h2>Contact Us & Emergency Rescue</h2>
-    <p>Predict Risk | Visualize Danger | Support Early Action</p>
-</div>
+    </header>
 
-<!-- Original Contact Us Form (Kept Exactly As Provided) -->
-<div class="container">
-    <!-- Urgent Alert Banner -->
-    <div class="emergency-header">
-        <h1>🚨 Emergency Rescue & Help</h1>
-        <p>If you are in immediate danger from a landslide, call below or send an SOS.</p>
+    <!-- Sub Header Banner -->
+    <div class="light-brick-banner">
+
+        <h2>Contact Us & Emergency Rescue</h2>
+
+        <p>
+            Predict Risk | Visualize Danger | Support Early Action
+        </p>
+
     </div>
 
-    <!-- One-Tap Direct Calling (Updated with Indian National Emergency Numbers) -->
-    <div class="quick-call-section">
-        <a href="tel:112" class="call-btn">📞 CALL NATIONAL EMERGENCY (112)</a>
-        <a href="tel:1070" class="call-btn secondary">📞 CALL DISASTER HELPLINE (1070 / 1077)</a>
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Emergency Alert -->
+        <div class="emergency-header">
+
+            <h1>🚨 Emergency Rescue & Help</h1>
+
+            <p>
+                If you are in immediate danger from a landslide,
+                call below or send an SOS.
+            </p>
+
+        </div>
+
+        <!-- Emergency Call Buttons -->
+        <div class="quick-call-section">
+
+            <a href="tel:112" class="call-btn">
+                📞 CALL NATIONAL EMERGENCY (112)
+            </a>
+
+            <a href="tel:1070" class="call-btn secondary">
+                📞 CALL DISASTER HELPLINE (1070 / 1077)
+            </a>
+
+        </div>
+
+        <!-- SOS Form -->
+        <div class="card">
+
+            <h2>Send Instant SOS to Rescue Team</h2>
+
+            <form id="rescueForm" onsubmit="submitSOS(event)">
+
+                <div class="form-group">
+
+                    <label for="location">
+                        Your Current Location / GPS Coordinates *
+                    </label>
+
+                    <div class="gps-box">
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="Enter village/landmark"
+                            required
+                        >
+
+                        <button type="button"
+                                class="gps-btn"
+                                onclick="getLocation()">
+                            📍 Get GPS
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="phone">Your Mobile Number *</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter mobile number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="people">Number of People Affected *</label>
+
+                    <input
+                        type="text"
+                        id="people"
+                        name="people"
+                        placeholder="Enter number of people"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="emergency">Emergency Type *</label>
+
+                    <select id="emergency" name="emergency" required>
+
+                        <option value="">Select Emergency Type</option>
+                        <option value="Landslide">Landslide</option>
+                        <option value="Trapped">People Trapped</option>
+                        <option value="Injured">Medical Assistance</option>
+                        <option value="Evacuation">Evacuation Required</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="details">Additional Details</label>
+
+                    <textarea
+                        id="details"
+                        name="details"
+                        rows="4"
+                        placeholder="Describe your emergency..."
+                    ></textarea>
+
+                </div>
+
+                <button type="submit" class="sos-submit">
+                    🚨 SUBMIT SOS REQUEST
+                </button>
+
+                <p id="status-msg"></p>
+
+            </form>
+
+        </div>
+
     </div>
 
-    <!-- Instant Rescue Request Form -->
-    <div class="card">
-        <h2>Send Instant SOS to Rescue Team</h2>
-        <form id="rescueForm" onsubmit="submitSOS(event)">
-            
-            <div class="form-group">
-                <label for="location">Your Current Location / GPS Coordinates *</label>
-                <div class="gps-box">
-                    <input type="text" id="location" name="location" placeholder="Enter village/landmark" required>
+    <script>
+
+        // Profile Dropdown
+        function toggleProfileMenu() {
+            document.getElementById("profileMenuDropdown")
+                .classList.toggle("show");
+        }
+
+        // Close Dropdown When Clicking Outside
+        window.onclick = function(event) {
+
+            if (!event.target.closest(".profile-dropdown")) {
+
+                document.getElementById("profileMenuDropdown")
+                    .classList.remove("show");
+
+            }
+
+        };
+
+        // Logout
+        function logoutUser() {
+
+            localStorage.removeItem("loggedInUser");
+
+            alert("You have been logged out.");
+
+            window.location.href = "login.html";
+
+        }
+
+        // Get GPS Location
+        function getLocation() {
+
+            const locationInput = document.getElementById("location");
+
+            if (!navigator.geolocation) {
+
+                alert("GPS location is not supported by this browser.");
+                return;
+
+            }
+
+            locationInput.value = "Getting location...";
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    locationInput.value =
+                        latitude + ", " + longitude;
+
+                },
+
+                function() {
+
+                    locationInput.value = "";
+
+                    alert("Unable to get your location. Please enter it manually.");
+
+                }
+
+            );
+
+        }
+
+        // Submit SOS Request (Frontend Demo Only)
+        function submitSOS(event) {
+
+            event.preventDefault();
+
+            const location = document.getElementById("location").value;
+            const phone = document.getElementById("phone").value;
+            const people = document.getElementById("people").value;
+            const emergency = document.getElementById("emergency").value;
+            const details = document.getElementById("details").value;
+
+            const status = document.getElementById("status-msg");
+
+            status.textContent =
+                "SOS request submitted successfully (Demo only).";
+
+            alert(
+                "🚨 SOS REQUEST SUBMITTED\n\n" +
+                "Location: " + location +
+                "\nMobile: " + phone +
+                "\nPeople Affected: " + people +
+                "\nEmergency: " + emergency +
+                "\nDetails: " + details +
+                "\n\nThis is a frontend demonstration. No rescue team has been notified."
+            );
+
+            document.getElementById("rescueForm").reset();
+
+        }
+
+    </script>
+
+</body>
+</html>
